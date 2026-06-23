@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * 全局样式 - 暗黑紫调（UI 框架）
+ * 注：游戏画面（Canvas）使用 PRD 指定的明亮原版色，由 Renderer 绘制
+ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    background: hsl(240 10% 3.9%);
+    color: hsl(0 0% 98%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  /* 毛玻璃效果 */
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+
+  /* 文字发光 */
+  .text-glow {
+    text-shadow: 0 0 12px currentColor;
+  }
+
+  /* canvas 容器：防触屏滚动穿透 */
+  .canvas-container {
+    touch-action: manipulation;
+  }
+}
