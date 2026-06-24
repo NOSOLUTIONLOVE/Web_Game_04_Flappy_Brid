@@ -12,18 +12,17 @@
 [![Vitest](https://img.shields.io/badge/Vitest-91%20tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-[![Language: English](https://img.shields.io/badge/README-English-21d4fd?style=for-the-badge)](README.md)
-[![Language: 中文](https://img.shields.io/badge/README-中文-ff6b35?style=for-the-badge)](README.zh-CN.md)
+**[English](README.md)** · **[中文](README.zh-CN.md)**
 
 <br />
 
-**[Overview](#-overview) · [Features](#-features) · [Quick Start](#-quick-start) · [Architecture](#-architecture) · [Tech Stack](#-tech-stack) · [Testing](#-testing) · [Deployment](#-deployment) · [License](#-license)**
+[Overview](#-overview) · [Features](#-features) · [Quick Start](#-quick-start) · [Architecture](#-architecture) · [Tech Stack](#-tech-stack) · [Testing](#-testing) · [Deployment](#-deployment) · [License](#-license)
 
 </div>
 
 ---
 
-## 📖 Overview
+## 🌟 Overview
 
 Flappy Bird Web is a browser-based remake of Dong Nguyen's 2013 viral hit, rebuilt from scratch with a focus on **game feel**, **code quality**, and **framework-agnostic engine design**. Every physical constant matches the original product spec (PRD-04 §3.2): gravity `1200 px/s²`, jump impulse `-400 px/s`, max fall `600 px/s`, pipe speed `200 px/s`, gap `220 px`.
 
@@ -37,7 +36,7 @@ This project is the 4th entry in a personal web-game series and represents the *
 
 ---
 
-## ✨ Features
+## 🎯 Features
 
 ### Core Gameplay
 - **Faithful physics** — gravity, jump impulse, and max fall speed tuned to the original spec
@@ -70,7 +69,7 @@ This project is the 4th entry in a personal web-game series and represents the *
 
 ---
 
-## 🎮 Controls
+## 🎹 Controls
 
 | Key / Action | Effect |
 | --- | --- |
@@ -140,7 +139,7 @@ npm run test:watch   # Watch mode for TDD
 
 ---
 
-## 🛠 Architecture
+## 🏛️ Architecture
 
 The project follows a strict **three-layer separation** to keep the game engine framework-agnostic and testable in isolation.
 
@@ -182,7 +181,7 @@ The project follows a strict **three-layer separation** to keep the game engine 
 
 ---
 
-## 🧱 Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Choice | Why |
 | --- | --- | --- |
@@ -200,7 +199,7 @@ The project follows a strict **three-layer separation** to keep the game engine 
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```
 Web_Game_04_Flappy_Brid/
@@ -254,7 +253,7 @@ Web_Game_04_Flappy_Brid/
 
 ---
 
-## 🎯 Key Design Decisions
+## 💡 Key Design Decisions
 
 ### Physics (PRD-04 §3.2)
 
@@ -352,7 +351,7 @@ npm run build      # outputs to dist/
 
 ---
 
-## 🗺 Roadmap
+## 🗺️ Roadmap
 
 - [ ] Online leaderboard
 - [ ] Additional skins & themes
@@ -374,7 +373,7 @@ A: A fixed-timestep accumulator runs the simulation at exactly 60 Hz regardless 
 
 ---
 
-## 📄 Related Documents
+## 📖 Related Documents
 
 - [Product Requirements Document (PRD-04)](PRD-FlappyBird.md) — original spec & acceptance criteria
 - [Inner project README](flappybird/README.md) — Chinese technical README for the `flappybird/` package
@@ -389,6 +388,8 @@ Released under the **MIT License**. See [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-<sub>Built as part of a personal web-game series · Game #4 · v2.0 quality-first stack</sub>
+**If this project helps you, please give it a ⭐ Star!**
+
+[GitHub](https://github.com/NOSOLUTIONLOVE/Web_Game_04_Flappy_Brid) · [Issue Feedback](https://github.com/NOSOLUTIONLOVE/Web_Game_04_Flappy_Brid/issues)
 
 </div>

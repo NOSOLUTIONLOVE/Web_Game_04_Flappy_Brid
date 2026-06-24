@@ -12,22 +12,17 @@
 [![Vitest](https://img.shields.io/badge/Vitest-91%20用例-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-[![Language: English](https://img.shields.io/badge/README-English-21d4fd?style=for-the-badge)](README.md)
-[![Language: 中文](https://img.shields.io/badge/README-中文-ff6b35?style=for-the-badge)](README.zh-CN.md)
+**[English](README.md)** · **[中文](README.zh-CN.md)**
 
 <br />
 
-🌐 **语言切换 / Language Switch：** [🇬🇧 English README](README.md) ｜ **🇨🇳 中文（当前）**
-
-<br />
-
-**[项目概述](#-项目概述) · [功能特性](#-功能特性) · [快速开始](#-快速开始) · [架构设计](#-架构设计) · [技术栈](#-技术栈) · [测试](#-测试) · [部署](#-部署) · [许可证](#-许可证)**
+[项目概述](#-项目概述) · [功能特性](#-功能特性) · [快速开始](#-快速开始) · [架构设计](#-架构设计) · [技术栈](#-技术栈) · [测试](#-测试) · [部署](#-部署) · [许可证](#-许可证)
 
 </div>
 
 ---
 
-## 📖 项目概述
+## 🌟 项目概述
 
 Flappy Bird Web 是越南开发者 Dong Nguyen 2013 年发布的病毒式爆款 Flappy Bird 的浏览器复刻版。本项目从零开始重建，专注于 **游戏手感（game feel）**、**代码质量** 与 **框架无关的引擎设计**。所有物理常量 100% 匹配原始产品规格（PRD-04 §3.2）：重力 `1200 px/s²`、跳跃冲量 `-400 px/s`、最大下落 `600 px/s`、水管速度 `200 px/s`、间距 `220 px`。
 
@@ -41,7 +36,7 @@ Flappy Bird Web 是越南开发者 Dong Nguyen 2013 年发布的病毒式爆款 
 
 ---
 
-## ✨ 功能特性
+## 🎯 功能特性
 
 ### 核心玩法
 - **还原原版物理** —— 重力、跳跃冲量、最大下落速度均按原版规格调校
@@ -74,7 +69,7 @@ Flappy Bird Web 是越南开发者 Dong Nguyen 2013 年发布的病毒式爆款 
 
 ---
 
-## 🎮 操作说明
+## 🎹 操作说明
 
 | 按键 / 操作 | 动作 |
 | --- | --- |
@@ -144,7 +139,7 @@ npm run test:watch   # 监听模式，适合 TDD
 
 ---
 
-## 🛠 架构设计
+## 🏛️ 架构设计
 
 项目采用严格的 **三层分离架构**，保证游戏引擎框架无关、可独立测试。
 
@@ -186,7 +181,7 @@ npm run test:watch   # 监听模式，适合 TDD
 
 ---
 
-## 🧱 技术栈
+## 🛠️ 技术栈
 
 | 层级 | 选型 | 原因 |
 | --- | --- | --- |
@@ -204,7 +199,7 @@ npm run test:watch   # 监听模式，适合 TDD
 
 ---
 
-## 📂 项目结构
+## 📁 项目结构
 
 ```
 Web_Game_04_Flappy_Brid/
@@ -258,7 +253,7 @@ Web_Game_04_Flappy_Brid/
 
 ---
 
-## 🎯 关键设计决策
+## 💡 关键设计决策
 
 ### 物理（PRD-04 §3.2）
 
@@ -356,7 +351,7 @@ npm run build      # 输出到 dist/
 
 ---
 
-## 🗺 路线图
+## 🗺️ 路线图
 
 - [ ] 在线排行榜
 - [ ] 更多皮肤与主题
@@ -378,11 +373,10 @@ A：固定时间步长累加器以精确 60 Hz 运行模拟，与显示器刷新
 
 ---
 
-## 📄 相关文档
+## 📖 相关文档
 
 - [产品需求文档 PRD-04](PRD-FlappyBird.md) —— 原始规格与验收标准
 - [内部项目 README](flappybird/README.md) —— `flappybird/` 包的中文技术说明
-- **[🇬🇧 English README](README.md)** —— 英文版 README
 
 ---
 
@@ -394,6 +388,8 @@ A：固定时间步长累加器以精确 60 Hz 运行模拟，与显示器刷新
 
 <div align="center">
 
-<sub>个人 Web 游戏系列作品 · 第 4 期 · v2.0 质量优先技术栈</sub>
+**如果这个项目对你有帮助，请给它一个 ⭐ Star！**
+
+[GitHub](https://github.com/NOSOLUTIONLOVE/Web_Game_04_Flappy_Brid) · [问题反馈](https://github.com/NOSOLUTIONLOVE/Web_Game_04_Flappy_Brid/issues)
 
 </div>
