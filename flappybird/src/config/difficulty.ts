@@ -14,7 +14,7 @@ import { CONFIG, type Difficulty } from './index';
  * 根据当前分数计算水管生成间隔（秒）
  */
 export function getPipeInterval(score: number, difficulty: Difficulty = 'classic'): number {
-  let base = CONFIG.PIPE.SPAWN_INTERVAL;
+  const base = CONFIG.PIPE.SPAWN_INTERVAL;
   let decrease = CONFIG.DIFFICULTY.INTERVAL_DECREASE_PER_SCORE;
   let min = CONFIG.DIFFICULTY.INTERVAL_MIN;
 
@@ -36,7 +36,7 @@ export function getPipeInterval(score: number, difficulty: Difficulty = 'classic
  * 根据当前分数计算水管移动速度（px/s）
  */
 export function getPipeSpeed(score: number, difficulty: Difficulty = 'classic'): number {
-  let base = CONFIG.PIPE.SPEED;
+  const base = CONFIG.PIPE.SPEED;
   let increase = 0;
   let max = CONFIG.DIFFICULTY.SPEED_MAX;
 

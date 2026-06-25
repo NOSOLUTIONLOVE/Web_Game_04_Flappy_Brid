@@ -10,18 +10,14 @@
 import { CONFIG } from '../../config';
 import type { Bird } from '../entities/Bird';
 import type { Pipe } from '../entities/Pipe';
-
-export interface AABB {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
+import type { AABB } from '../types';
 
 /** AABB 矩形相交判定 */
 export function intersects(a: AABB, b: AABB): boolean {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
+
+export type { AABB } from '../types';
 
 export class CollisionSystem {
   /** 地面顶部 y 坐标 */

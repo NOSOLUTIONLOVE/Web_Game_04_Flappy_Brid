@@ -51,8 +51,8 @@ export class Input {
     this.touchStartHandler = (e: TouchEvent) => this.handleTouchStart(e, callbacks);
     target.addEventListener('touchstart', this.touchStartHandler, { passive: false });
 
-    // 鼠标点击
-    this.clickHandler = () => callbacks.onFlap();
+    // 鼠标点击（与 touchstart 共享 lastTouchTime 防抖，避免触屏单次点击触发双跳）
+    this.clickHandler = () => this.handleClick(callbacks);
     target.addEventListener('click', this.clickHandler);
   }
 
@@ -104,7 +104,27 @@ export class Input {
     }
   }
 
-  // ============ 触屏 ============
+  // ============ 触屏 / 鼠标点击 ============
+
+  /**
+   * 鼠标点击处理。
+   *
+   * 桌面端：用户鼠标点击不会先触发 touchstart，lastTouchTime 默认 0，
+   * performance.now() - 0 远大于 DEBOUNCE_MS，因此第一次 click 不会被错误防抖。
+   *
+   * 触屏端：浏览器在 touchstart 后约 300ms 内合成 click 事件，
+   * 此时 lastTouchTime 已被 touchstart 更新，进入防抖分支 return，
+   * 避免触屏单次点击触发双跳。
+   */
+  private handleClick(cb: InputCallbacks): void {
+    const now = performance.now();
+    if (now - this.lastTouchTime < CONFIG.TOUCH.DEBOUNCE_MS) {
+      return; // 防抖：吞掉 touchstart 合成的 click
+    }
+    this.lastTouchTime = now;
+
+    cb.onFlap();
+  }
 
   private handleTouchStart(e: TouchEvent, cb: InputCallbacks): void {
     e.preventDefault(); // 阻止滚动穿透

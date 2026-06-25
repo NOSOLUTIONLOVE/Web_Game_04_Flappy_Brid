@@ -14,7 +14,8 @@ import { useGameStore } from '../store/useGameStore';
 import { HUD } from './HUD';
 import { Overlays } from './Overlays';
 
-const EngineContext = createContext<GameEngine | null>(null);
+// eslint-disable-next-line react-refresh/only-export-components -- 测试需要导出 EngineContext 用于注入 mock
+export const EngineContext = createContext<GameEngine | null>(null);
 
 /** 获取 GameEngine 实例（必须在 FlappyCanvas 内使用） */
 export function useEngine(): GameEngine {
@@ -83,10 +84,7 @@ export function FlappyCanvas() {
     <EngineContext.Provider value={engine}>
       <div className="space-y-4">
         <HUD />
-        <div
-          className="relative mx-auto canvas-container"
-          style={{ width: 400, height: 600 }}
-        >
+        <div className="relative mx-auto canvas-container" style={{ width: 400, height: 600 }}>
           <canvas
             ref={canvasRef}
             width={400}

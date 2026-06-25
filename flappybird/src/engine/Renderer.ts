@@ -25,6 +25,10 @@ export class Renderer {
   private ctx: CanvasRenderingContext2D;
   private canvas: HTMLCanvasElement;
 
+  /** 分数字体（缓存，避免每帧重建字符串） */
+  private readonly SCORE_FONT =
+    'bold 48px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     const ctx = canvas.getContext('2d');
@@ -142,7 +146,13 @@ export class Renderer {
     }
   }
 
-  private drawPipe(pipe: Pipe, theme: Theme, offsetX: number, offsetY: number, groundY: number): void {
+  private drawPipe(
+    pipe: Pipe,
+    theme: Theme,
+    offsetX: number,
+    offsetY: number,
+    groundY: number
+  ): void {
     const { x, gapY, gapHeight } = pipe;
     const w = CONFIG.PIPE.WIDTH;
     const capH = 26;
@@ -205,7 +215,13 @@ export class Renderer {
 
     // 1. 身体（圆角矩形）
     this.ctx.fillStyle = skin.body;
-    this.roundRect(-CONFIG.BIRD.WIDTH / 2, -CONFIG.BIRD.HEIGHT / 2, CONFIG.BIRD.WIDTH, CONFIG.BIRD.HEIGHT, 6);
+    this.roundRect(
+      -CONFIG.BIRD.WIDTH / 2,
+      -CONFIG.BIRD.HEIGHT / 2,
+      CONFIG.BIRD.WIDTH,
+      CONFIG.BIRD.HEIGHT,
+      6
+    );
     this.ctx.fill();
     // 描边
     this.ctx.strokeStyle = skin.bodyStroke;
@@ -305,13 +321,19 @@ export class Renderer {
 
   // ============ 分数 ============
 
-  drawScore(score: number, offsetX = 0, offsetY = 0): void {
+  drawScore(score: number, offsetX = 0, offsetY = 0, flashProgress = 0): void {
     const text = String(score);
     const x = CONFIG.CANVAS.WIDTH / 2 + offsetX;
     const y = 60 + offsetY;
 
+    // 分数放大动效：以 (x, y) 为中心进行缩放（flashProgress=1 时放大 1.3 倍）
+    const scale = 1 + 0.3 * flashProgress;
+
     this.ctx.save();
-    this.ctx.font = 'bold 48px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    this.ctx.translate(x, y);
+    this.ctx.scale(scale, scale);
+    this.ctx.translate(-x, -y);
+    this.ctx.font = this.SCORE_FONT;
     this.ctx.textAlign = 'center';
     this.ctx.textBaseline = 'middle';
 

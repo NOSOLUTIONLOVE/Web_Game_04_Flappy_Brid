@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Vitest](https://img.shields.io/badge/Vitest-91%20tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-122%20tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
 **[English](README.md)** · **[中文](README.zh-CN.md)**
@@ -26,7 +26,7 @@
 
 Flappy Bird Web is a browser-based remake of Dong Nguyen's 2013 viral hit, rebuilt from scratch with a focus on **game feel**, **code quality**, and **framework-agnostic engine design**. Every physical constant matches the original product spec (PRD-04 §3.2): gravity `1200 px/s²`, jump impulse `-400 px/s`, max fall `600 px/s`, pipe speed `200 px/s`, gap `220 px`.
 
-This project is the 4th entry in a personal web-game series and represents the **v2.0 "quality-first" stack** — meaning the engine is fully decoupled from React, covered by 91 unit tests, and built with strict TypeScript end-to-end.
+This project is the 4th entry in a personal web-game series and represents the **v2.0 "quality-first" stack** — meaning the engine is fully decoupled from React, covered by 122 unit tests, and built with strict TypeScript end-to-end.
 
 ### Why this project matters
 
@@ -133,7 +133,7 @@ npm run type-check   # TypeScript strict mode, no emit
 npm run lint         # ESLint over .ts / .tsx
 npm run lint:fix     # Auto-fix lint issues
 npm run format       # Prettier write
-npm run test         # Run the 91-test Vitest suite once
+npm run test         # Run the 122-test Vitest suite once
 npm run test:watch   # Watch mode for TDD
 ```
 
@@ -194,7 +194,7 @@ The project follows a strict **three-layer separation** to keep the game engine 
 | Rendering | Canvas 2D | Pixel-precise game rendering |
 | Audio | Web Audio API | Synthesized SFX, no asset files |
 | Forms | React Hook Form + Zod | Type-safe settings validation |
-| Testing | Vitest + happy-dom | 91 unit tests, jsdom-free |
+| Testing | Vitest + happy-dom + @testing-library/react | 122 unit tests, jsdom-free |
 | Linting | ESLint + Prettier | Code style consistency |
 
 ---
@@ -203,6 +203,9 @@ The project follows a strict **three-layer separation** to keep the game engine 
 
 ```
 Web_Game_04_Flappy_Brid/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 ← GitHub Actions CI (type-check + lint + test)
 ├── README.md                      ← You are here (English)
 ├── README.zh-CN.md                ← Chinese version
 ├── PRD-FlappyBird.md              ← Product requirements document
@@ -212,6 +215,7 @@ Web_Game_04_Flappy_Brid/
     ├── src/
     │   ├── components/            ← React UI layer
     │   │   ├── ui/                ← shadcn/ui primitives
+    │   │   ├── __tests__/         ← React component tests
     │   │   ├── FlappyCanvas.tsx   ← Canvas mount + EngineContext
     │   │   ├── HUD.tsx            ← Top status bar
     │   │   ├── MainMenu.tsx       ← Start screen
@@ -224,11 +228,12 @@ Web_Game_04_Flappy_Brid/
     │   │   ├── GameEngine.ts      ← Main loop + state machine
     │   │   ├── Renderer.ts        ← Canvas 2D renderer
     │   │   ├── Input.ts           ← Keyboard + touch input
+    │   │   ├── types.ts           ← Shared engine types (AABB, etc.)
     │   │   ├── entities/          ← Bird, Pipe, Background, Ground
     │   │   ├── systems/           ← Collision, Pipe, Score systems
     │   │   ├── themes/            ← 3 themes (day / dusk / night)
     │   │   ├── skins/             ← 3 bird skins
-    │   │   └── __tests__/         ← 91 unit tests
+    │   │   └── __tests__/         ← Engine unit tests
     │   ├── store/
     │   │   └── useGameStore.ts    ← Zustand global state
     │   ├── config/
@@ -238,11 +243,14 @@ Web_Game_04_Flappy_Brid/
     │   │   ├── audio.ts           ← Web Audio synthesis
     │   │   ├── storage.ts         ← localStorage wrapper
     │   │   └── utils.ts           ← cn / mapRange / clamp
-    │   ├── hooks/
-    │   │   └── useTheme.ts
+    │   ├── test-setup.ts              ← Vitest setup (jest-dom matchers)
     │   ├── App.tsx
     │   ├── main.tsx
     │   └── index.css
+    ├── .husky/
+    │   ├── pre-commit             ← lint-staged hook
+    │   └── commit-msg             ← commitlint hook
+    ├── commitlint.config.cjs      ← Conventional Commits config
     ├── vercel.json                ← Vercel deploy config
     ├── vite.config.ts
     ├── vitest.config.ts
@@ -296,7 +304,7 @@ Themes and skins are plain data objects. Switching them mutates store state → 
 
 ## 🧪 Testing
 
-The engine ships with **91 unit tests** running on Vitest + happy-dom — no browser required.
+The project ships with **122 unit tests** running on Vitest + happy-dom — no browser required.
 
 ```bash
 cd flappybird
@@ -309,9 +317,13 @@ npm run test
 | `Pipe` | 16 | Movement, off-screen culling, gap logic |
 | `CollisionSystem` | 20 | AABB, ground, ceiling, pipe collisions |
 | `PipeSystem` | 19 | Spawning, cleanup, scoring, difficulty scaling |
-| `GameEngine` | 11 | State machine, visual config, lifecycle, persistence |
+| `GameEngine` | 16 | State machine, visual config, lifecycle, pause energy saving, score flash |
+| `Input` | 7 | Touch debounce, click/touch handler isolation |
+| `GameOverModal` | 7 | Phase=over rendering, score display |
+| `Overlays` | 4 | Phase routing (menu / paused / over) |
+| `HUD` | 8 | Score display, NEW badge, audio toggle |
 
-Because the engine has zero React dependencies, these tests run fast and deterministically in Node.
+Engine tests run fast and deterministically in Node; UI tests use `@testing-library/react` with a mock `EngineContext` wrapper.
 
 ---
 

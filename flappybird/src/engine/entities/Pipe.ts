@@ -15,6 +15,7 @@
  */
 
 import { CONFIG } from '../../config';
+import type { AABB } from '../types';
 
 export class Pipe {
   /** 水管左上角 x（移动时递减） */
@@ -55,7 +56,7 @@ export class Pipe {
   /**
    * 获取上管 AABB（从 0 到 gapY - gapHeight/2）
    */
-  getTopBox(): { x: number; y: number; w: number; h: number } {
+  getTopBox(): AABB {
     const topH = this.gapY - this.gapHeight / 2;
     return { x: this.x, y: 0, w: CONFIG.PIPE.WIDTH, h: Math.max(0, topH) };
   }
@@ -63,7 +64,7 @@ export class Pipe {
   /**
    * 获取下管 AABB（从 gapY + gapHeight/2 到 HEIGHT - GROUND_HEIGHT）
    */
-  getBottomBox(): { x: number; y: number; w: number; h: number } {
+  getBottomBox(): AABB {
     const top = this.gapY + this.gapHeight / 2;
     const botH = CONFIG.CANVAS.HEIGHT - CONFIG.CANVAS.GROUND_HEIGHT - top;
     return { x: this.x, y: top, w: CONFIG.PIPE.WIDTH, h: Math.max(0, botH) };

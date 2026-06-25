@@ -14,6 +14,7 @@
 
 import { CONFIG, type BirdSkin } from '../../config';
 import { mapRange, clamp } from '../../lib/utils';
+import type { AABB } from '../types';
 
 export class Bird {
   /** 鸟的水平位置（固定） */
@@ -132,7 +133,7 @@ export class Bird {
   /**
    * 获取 AABB 碰撞盒（世界坐标）
    */
-  getHitbox(): { x: number; y: number; w: number; h: number } {
+  getHitbox(): AABB {
     return {
       x: this.x + CONFIG.BIRD.HITBOX.x,
       y: this.y + CONFIG.BIRD.HITBOX.y,
