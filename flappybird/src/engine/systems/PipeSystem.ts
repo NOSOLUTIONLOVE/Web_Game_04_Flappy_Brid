@@ -71,12 +71,7 @@ export class PipeSystem {
    * @param birdX 鸟的 x 位置（用于计分判定）
    * @param onScore 计分回调
    */
-  update(
-    dt: number,
-    score: number,
-    birdX: number,
-    onScore?: (pipe: Pipe) => void
-  ): void {
+  update(dt: number, score: number, birdX: number, onScore?: (pipe: Pipe) => void): void {
     // 更新当前速度
     this.currentSpeed = getPipeSpeed(score, this.difficulty);
 
@@ -91,8 +86,12 @@ export class PipeSystem {
       }
     }
 
-    // 清理越界水管
-    this.pipes = this.pipes.filter((p) => !p.isOffscreen());
+    // 清理越界水管（就地删除，零分配）
+    for (let i = this.pipes.length - 1; i >= 0; i--) {
+      if (this.pipes[i].isOffscreen()) {
+        this.pipes.splice(i, 1);
+      }
+    }
 
     // 生成新水管
     this.spawnTimer += dt;

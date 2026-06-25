@@ -62,6 +62,10 @@ export class GameEngine {
   private readonly SHAKE_DURATION = 0.2;
   private readonly SHAKE_INTENSITY = 6;
 
+  /** 分数放大动效剩余时间（秒） - 得分时触发，render 中衰减 */
+  private scoreFlashTimer = 0;
+  private readonly SCORE_FLASH_DURATION = 0.3;
+
   // ============ 实体 ============
   private bird: Bird;
   private background: Background;
@@ -108,12 +112,9 @@ export class GameEngine {
     this.pipeSystem.setDifficulty(initialDiff);
 
     // 计分系统：分数变化时通过回调通知外部
-    this.score = new ScoreSystem(
-      ({ score, best, isNewRecord }) => {
-        this.callbacks.onScoreChange(score, best, isNewRecord);
-      },
-      this.savedBest
-    );
+    this.score = new ScoreSystem(({ score, best, isNewRecord }) => {
+      this.callbacks.onScoreChange(score, best, isNewRecord);
+    }, this.savedBest);
 
     // 绑定输入回调
     const inputCallbacks: InputCallbacks = {
@@ -192,6 +193,7 @@ export class GameEngine {
     this.pipeSystem.update(dt, this.score.score, this.bird.x, () => {
       this.score.add(1);
       this.audio.playScore();
+      this.scoreFlashTimer = this.SCORE_FLASH_DURATION;
     });
 
     // 6. 碰撞检测
@@ -224,7 +226,14 @@ export class GameEngine {
     this.renderer.drawGround(this.ground, theme, shakeX, shakeY);
 
     if (this.phase === 'playing' || this.phase === 'paused') {
-      this.renderer.drawScore(this.score.score, shakeX, shakeY);
+      // 分数放大动效：在 render 中衰减（与 flashTimer/shakeTimer 一致）
+      // 暂停态下 rAF 停止（见 togglePause），动效自动冻结
+      let scoreFlashProgress = 0;
+      if (this.scoreFlashTimer > 0) {
+        this.scoreFlashTimer = Math.max(0, this.scoreFlashTimer - 1 / 60);
+        scoreFlashProgress = this.scoreFlashTimer / this.SCORE_FLASH_DURATION;
+      }
+      this.renderer.drawScore(this.score.score, shakeX, shakeY, scoreFlashProgress);
     }
 
     // 闪烁特效
@@ -257,6 +266,7 @@ export class GameEngine {
     this.score.reset();
     this.flashTimer = 0;
     this.shakeTimer = 0;
+    this.scoreFlashTimer = 0;
     this.setPhase('playing');
     this.audio.playSwoosh();
   }
@@ -266,9 +276,15 @@ export class GameEngine {
     if (this.phase === 'playing') {
       this.setPhase('paused');
       this.audio.playSwoosh();
+      // 暂停时停止 rAF 循环节能（menu/over 态仍持续运行背景动画）
+      cancelAnimationFrame(this.rafId);
+      this.rafId = 0;
     } else if (this.phase === 'paused') {
       this.setPhase('playing');
       this.audio.playSwoosh();
+      // 重置时间基准，避免 accumulator 大跳
+      this.lastTime = performance.now();
+      this.rafId = requestAnimationFrame((t) => this.loop(t));
     }
   }
 
@@ -341,5 +357,10 @@ export class GameEngine {
   /** 获取当前皮肤 */
   public getSkin(): BirdSkin {
     return this.skin;
+  }
+
+  /** @internal 仅供测试触发计分动效 */
+  public __triggerScoreFlashForTest(): void {
+    this.scoreFlashTimer = this.SCORE_FLASH_DURATION;
   }
 }
